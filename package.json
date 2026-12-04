@@ -20,7 +20,7 @@
     "@mermaid-js/layout-elk": "^1.0.2",
     "braces": "file:vendor/braces",
     "markdownlint-cli2": "0.24.2",
-    "mermaid": "12.3.0"
+    "mermaid": "12.4.0"
   },
   "overrides": {
     "braces": "$braces",
