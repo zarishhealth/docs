@@ -12,8 +12,8 @@
 - [ ] Proposal, adopted guidance, and verified implementation are clearly distinguished.
 - [ ] Examples are synthetic and contain no personal data, secrets, or credentials.
 - [ ] Diagrams have equivalent text explanations.
-- [ ] `npm run lint:md` passes.
-- [ ] `npm run build` passes.
+- [ ] The Markdown and link checks described in `README.md` pass.
+- [ ] I checked that no Node.js, Java, secrets, or real data are required.
 
 **Open questions or review needed:**
 

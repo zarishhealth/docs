@@ -1,0 +1,5 @@
+# Documentation ownership
+* @zarishhealth/docs-content
+/architecture/security-model.md @zarishhealth/docs-content @zarishhealth/security
+/architecture/data-protection.md @zarishhealth/docs-content @zarishhealth/security
+/guides/incident-response.md @zarishhealth/docs-content @zarishhealth/security

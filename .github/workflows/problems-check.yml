@@ -1,0 +1,30 @@
+name: Problem pages check
+
+on:
+  pull_request:
+    paths:
+      - 'problems/**'
+      - 'README.md'
+      - '.github/workflows/problems-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  problem-pages:
+    name: Validate problem-page inventory
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate problem pages and permanent slugs
+        shell: bash
+        run: |
+          set -euo pipefail
+          expected='validation-failed malformed-request unauthenticated forbidden not-found version-conflict sync-conflict rate-limited unsupported-protocol-version internal-error'
+          for slug in $expected; do
+            test -f "problems/${slug}.md"
+            grep -q "https://zarishhealth.github.io/docs/problems/${slug}" "problems/${slug}.md"
+          done
+          test "$(find problems -maxdepth 1 -type f -name '*.md' | wc -l)" -eq 11

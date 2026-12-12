@@ -1,34 +1,20 @@
-# Test coverage reports
-.coverage/
-
-# macOS system files
+# Local editor and OS files
 .DS_Store
+.idea/
+.vscode/
 
-# Environment variables (contains secrets)
-.env
-
-# Node.js version specification
-.node-version
-
-# Raw Files
+# Local-only intake; never publish these directories
 raw_inputs/
 raw_files/
 
-# Node.js dependencies
-node_modules/
-
-# Docusaurus generated files
-.docusaurus/
+# Local generated documentation output
+book/
 build/
+site/
 
-# NPM debug logs
-npm-debug.log
-
-# Playwright test reports
-playwright-report/
-
-# Playwright browser cache
-playwright/.cache/
-
-# Temporary data files
-tmp/
+# Secrets and temporary files
+.env
+.env.*
+*.pem
+*.key
+*.crt
