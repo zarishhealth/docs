@@ -6,7 +6,7 @@ Plain-language terms used across ZarishHealth documentation.
 | --- | --- |
 | Status | `draft` |
 | Owner | `docs-content` |
-| Last reviewed | 2026-12-12 |
+| Last reviewed | 2026-12-15 |
 | Applies to | `all` |
 | Source of truth | this page |
 
@@ -34,7 +34,7 @@ A **monorepo** stores multiple related software components in one repository. Th
 
 ### Repository
 
-A **repository** is a version-controlled project on GitHub. The organization catalogue distinguishes current repositories from future proposals.
+A **repository** is a version-controlled project on GitHub. The 2026-12-08 organization inspection snapshot lists 16 visible repositories; repository existence remains separate from implementation maturity and production evidence. See the [current state](../architecture/current-state.md).
 
 ## Data integration
 
@@ -74,7 +74,7 @@ A **deployment** makes a built application or site available in a target environ
 
 ### GitHub Pages
 
-**GitHub Pages** is a static website hosting service. The proposal names `https://zarishhealth.github.io/docs/` as the project-site pattern; repository visibility and publication approval must be checked before enabling it.
+**GitHub Pages** is a static website hosting service. This repository contains a Pages workflow for the project-site pattern `https://zarishhealth.github.io/docs/`. A workflow file does not replace review of repository settings, workflow history, published content, or publication approval; see the [publication review](../guides/publication-review.md).
 
 ### MCP
 

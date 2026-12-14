@@ -21,7 +21,7 @@ the way they are.
 | Data | synthetic only; never patient data, never secrets |
 | Owner team | `docs-content` (GitHub team); security-sensitive pages also need `security` |
 | Governing documents | `BLUEPRINT.md` v2.0.0 (amendment v2.1.0 pending, task DOC-04), `CATALOGUE.md` v1.1.0 section 3.3, `TODO.md` v1.1.0 |
-| Last updated | 2026-12-12 |
+| Last updated | 2026-12-15 |
 
 ---
 
@@ -101,7 +101,7 @@ the way they are.
 
 ## 2. What is published where
 
-The site is published by GitHub Pages at `https://zarishhealth.github.io/docs/`.
+The repository contains a GitHub Pages workflow for `https://zarishhealth.github.io/docs/`. See the [publication review guide](guides/publication-review.md) for the evidence required before relying on publication.
 Permanent identifiers stay on this host until decision D-09 says otherwise.
 No `CNAME` file is added to this repository.
 
@@ -257,7 +257,7 @@ Markdown built by a tool that does not need Node or Java (see section 14).
 | Phase (TODO.md) | Documentation delivered here | Tasks |
 | --- | --- | --- |
 | **0** Decisions and hygiene (weeks 1-2) | ADR 0001 and one ADR per decision D-01 to D-12; blueprint and catalogue copied to `architecture/`; archived drafts under `architecture/legacy/`; link-check and Markdown-lint workflow; naming lint reports 0 errors; blueprint v2.1.0 | D-01 to D-12, M-02, W-02, W-04, B-05, DOC-02, DOC-04 |
-| **1** Skeletons (weeks 3-4) | `index.md`, ten problem pages with `problems/index.md`, `reference/repositories.md`, `guides/writing-docs.md`, templates, Pages deployment, `problems-check` | R-04, W-02 |
+| **1** Skeletons (weeks 3-4) | `index.md`, eleven problem pages with `problems/index.md`, `reference/repositories.md`, `guides/writing-docs.md`, templates, Pages deployment, `problems-check` | R-04, W-02 |
 | **2** Contracts, FHIR, data (weeks 5-8) | `reference/` pages (naming, well-known, service codes, glossary, standards, identifiers); draft guides; `architecture/system-context.md` | DOC-01, DOC-03, C-01 |
 | **3** Rust backend (weeks 9-16) | `reference/contracts.md`; problem pages checked against the real server responses; pages updated when an endpoint changes | S-19, V-01 |
 | **4** Sync, app, sites (weeks 17-24) | `architecture/sync-design.md`; completed field guides (setup, distribution build, offline, backup and restore); Bengali translations; offline web app install guide | Y-01 to Y-06, P-05a, P-07, P-08, P-09 |
@@ -662,8 +662,7 @@ decision selects `mdBook` (a Rust tool), `book.toml` and `SUMMARY.md` are added.
 `pages.yml` builds on every push to `main` and deploys with GitHub's Pages
 deployment action, through the reusable workflow
 `zarishhealth/.github/.github/workflows/reusable-docs-pages.yml@v1`. Pull requests
-build but do not deploy. Pages is enabled by the maintainer in the repository
-settings; this repository does not change organization or GitHub settings.
+build but do not deploy. The workflow file does not itself prove that Pages is enabled or that a deployment succeeded. Confirm repository settings, workflow history, and content approval before relying on publication; this repository does not change organization or GitHub settings.
 
 ---
 
@@ -838,16 +837,21 @@ repositories work. Report vulnerabilities through the organization's
 | `distro-template` | Template for a site distribution (see `site-distribution-build.md`) |
 | `rfcs` | Proposals that become ADRs here |
 | `builder` | Naming lint, conformance, end-to-end tests, release evidence |
+| `brand-kit` | Brand assets, tokens, icons, and manifests |
+| `.github-private` | Private governance and maintainer notes |
+| `zarishhealth` | Separate application line; excluded from this documentation change |
 
 ---
 
 ## 23. Status and open points
 
+The [current-state page](architecture/current-state.md) records the 2026-12-08 inspection snapshot and separates repository maturity from production evidence. The [publication review](guides/publication-review.md) records the Pages evidence required before publication decisions.
+
 ### 23.1 Build order for this repository
 
 1. Phase 0: ADR 0001 and the decision ADRs; blueprint and catalogue copies;
    legacy archive (reviewed for sample data); lint workflow; naming lint clean.
-2. Phase 1: `index.md`, ten problem pages, `problems/index.md`, templates,
+2. Phase 1: `index.md`, eleven problem pages, `problems/index.md`, templates,
    `repositories.md`, `writing-docs.md`, Pages deployment, `problems-check`.
 3. Phase 2: reference pages and draft guides.
 4. Phases 3-6: contracts links, sync design, completed guides, MCP guide, security

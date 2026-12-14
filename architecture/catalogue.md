@@ -6,36 +6,41 @@ Documentation page for the ZarishHealth organization.
 | --- | --- |
 | Status | `adopted` |
 | Owner | `docs-content` |
-| Last reviewed | 2026-10-16 |
+| Last reviewed | 2026-12-15 |
 | Applies to | `all` |
-| Source of truth | this page |
+| Source of truth | this page for the map; [current state](current-state.md) for maturity evidence |
 
-The organization currently has four repositories. The diagram shows the current inventory only; it does not infer ownership or deployment status from a repository name.
+The 2026-12-08 organization inspection covered 16 visible repositories. This map records their boundaries. It does not infer implementation, deployment, or production readiness from a repository name.
 
 ```mermaid
 flowchart TB
     org[zarishhealth GitHub organization]
-    org --> defaults[.github<br/>organization profile and shared defaults]
-    org --> docs[docs<br/>reviewed organization documentation]
-    org --> builder[builder<br/>confirm exact scope in its README]
-    org --> website[zarishhealth.github.io<br/>organization website repository]
+    org --> docs[docs<br/>documentation and architecture records]
+    org --> contracts[api + fhir + mcp + rfcs<br/>public contracts, guides, and proposals]
+    org --> implementation[core + app + content + deploy + distro-template<br/>private implementation and operations]
+    org --> governance[.github + .github-private + builder<br/>governance and evidence tooling]
+    org --> website[zarishhealth.github.io + brand-kit<br/>website and brand assets]
+    org --> parallel[zarishhealth<br/>separate application line; excluded from this docs change]
 ```
 
-**Text description:** The organization has four repositories: `.github`, `docs`, `builder`, and `zarishhealth.github.io`. The `docs` repository holds reviewed documentation. Confirm the precise current role and deployment state of the other repositories in their own README files.
+**Text description:** The inspection snapshot covered 16 repositories. The `docs` repository holds organization guidance and architecture records. The [current state](current-state.md) records each inspected repository's maturity and evidence coverage.
 
 ## Current inventory
 
-| Repository | What is confirmed here | What to verify in that repository |
+| Repository group | Repositories | Boundary to verify |
 | --- | --- | --- |
-| [`.github`](https://github.com/zarishhealth/.github) | Organization-level GitHub repository | Which profiles, community files, or shared workflows are currently active |
-| [`docs`](https://github.com/zarishhealth/docs) | This repository; organization guidance and documentation source | Whether the generated site has been approved for publication |
-| [`builder`](https://github.com/zarishhealth/builder) | A repository named `builder` exists | Its current purpose, product scope, and release status |
-| [`zarishhealth.github.io`](https://github.com/zarishhealth/zarishhealth.github.io) | The organization website repository exists | Whether its website is deployed and which URLs it owns |
+| Public contracts and proposals | `api`, `fhir`, `mcp`, `rfcs` | Contract completeness, guide generation, registry material, and publication evidence |
+| Private implementation and operations | `app`, `content`, `core`, `deploy`, `distro-template` | Runtime behavior, synthetic-data controls, deployment, and recovery evidence |
+| Governance and evidence tooling | `.github`, `.github-private`, `builder` | Policy, workflow, conformance, and release-evidence behavior |
+| Documentation, brand, and website | `docs`, `brand-kit`, `zarishhealth.github.io` | Content, asset licensing, site settings, and publication history |
+| Separate application line | `zarishhealth` | Excluded from this documentation change; requires an owner-approved baseline decision |
 
-## Future repository proposals
+## Proposed architecture versus inspected state
 
-The blueprint proposes repositories such as `core`, `app`, `api`, `fhir`, `mcp`, `content`, `deploy`, `distro-template`, and `rfcs`. These names are **not** part of the current four-repository inventory. Create a repository only after its purpose, owner, visibility, data classification, and maintenance cost are reviewed.
+The organization blueprint remains a target-architecture proposal. The inspection confirms that the named repositories exist in the snapshot, but their intended capabilities are not thereby implemented. The [current-state page](current-state.md) keeps repository existence separate from implementation maturity and production evidence.
+
+Create or split repositories only after purpose, owner, visibility, data classification, and maintenance cost are reviewed.
 
 ## Source of organization-wide rules
 
-See the [organization blueprint](../architecture/blueprint.md) for proposed repository, directory, file, URL, API, identifier, licensing, and security conventions. If a repository's actual configuration differs, record the difference and ask its maintainers to resolve it rather than assuming the blueprint is already implemented.
+See the [organization blueprint](blueprint.md) for proposed repository, directory, file, URL, API, identifier, licensing, and security conventions. If a repository's actual configuration differs, record the difference and ask its maintainers to resolve it rather than assuming the blueprint is already implemented.

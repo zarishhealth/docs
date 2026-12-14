@@ -6,7 +6,7 @@ Documentation page for the ZarishHealth organization.
 | --- | --- |
 | Status | `adopted` |
 | Owner | `docs-content` |
-| Last reviewed | 2026-10-16 |
+| Last reviewed | 2026-12-15 |
 | Applies to | `all` |
 | Source of truth | this page |
 
@@ -27,7 +27,7 @@ Open an issue using the **Improve existing documentation** form. Include the pag
 ## Make a change
 
 1. Create a branch using a lowercase type and short kebab-case description, such as `docs/clarify-offline-sync`.
-2. Edit the Markdown file under ``, or propose a reusable template under `templates/`.
+2. Edit the Markdown file under the relevant published directory, or propose a reusable template under `templates/`.
 3. Keep one canonical explanation. Link to it rather than duplicating details in several pages.
 4. Update the page's `last_reviewed` date and source links when you change factual guidance.
 5. Add a diagram only when it helps explain the information. Include the same information in nearby prose.
@@ -72,4 +72,4 @@ The build fails when local documentation links are broken. A successful build do
 
 - [Content model](../reference/contracts.md)
 - [Naming rules](../reference/naming-rules.md)
-- [Writing templates](https://github.com/zarishhealth/docs/tree/main/resources/templates)
+- [Writing templates](../templates/)
