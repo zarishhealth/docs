@@ -1,0 +1,20 @@
+[book]
+title = "ZarishHealth documentation"
+authors = ["ZarishHealth contributors"]
+language = "en"
+src = "."
+description = "Human documentation for the ZarishHealth organization."
+
+[build]
+build-dir = "build"
+create-missing = false
+
+[output.html]
+site-url = "/docs/"
+no-section-label = true
+git-repository-url = "https://github.com/zarishhealth/docs"
+edit-url-template = "https://github.com/zarishhealth/docs/edit/main/{path}"
+
+[output.html.fold]
+enable = true
+level = 1

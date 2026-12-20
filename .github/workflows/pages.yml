@@ -9,10 +9,64 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  MDBOOK_VERSION: 0.5.4
+
 jobs:
-  pages:
-    uses: zarishhealth/.github/.github/workflows/reusable-docs-pages.yml@v1
-    with:
-      source-directory: .
-      output-directory: .
-    secrets: inherit
+  build:
+    name: Build the site
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install mdBook
+        run: cargo install --locked mdbook --version "${MDBOOK_VERSION}"
+
+      - name: Build documentation
+        run: mdbook build
+
+      - name: Add problem-page directory aliases
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for page in build/problems/*.html; do
+            slug=$(basename "$page" .html)
+            if [[ "$slug" != "index" ]]; then
+              mkdir -p "build/problems/$slug"
+              cp "$page" "build/problems/$slug/index.html"
+            fi
+          done
+
+      - name: Configure Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: build
+
+  deploy:
+    name: Deploy to Pages
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

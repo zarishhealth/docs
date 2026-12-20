@@ -140,7 +140,7 @@ if decision D-06 selects a generator that needs it.
 docs/
 ├── .github/
 │   └── workflows/
-│       ├── pages.yml                       ← [P1] build and deploy to Pages (calls reusable-docs-pages.yml@v1)
+│       ├── pages.yml                       ← [P1] build with mdBook and deploy to Pages
 │       ├── lint.yml                        ← [P0] Markdown lint, link check, reuse lint, gitleaks (+)
 │       └── problems-check.yml              ← [P1] every problem slug has a page and resolves (+)
 │
@@ -159,6 +159,7 @@ docs/
 │   ├── index.md                            ← [P0] table of all ADRs with status (+)
 │   ├── 0001-record-architecture-decisions.md   ← [P0]
 │   ├── 0002-host-for-api-origin.md         ← [P0] decision D-01
+│   ├── 0003-documentation-generator.md    ← [P0] decision D-06
 │   └── NNNN-<kebab-title>.md               ← [P0..P7] one per decision (section 8)
 │
 ├── guides/
@@ -211,8 +212,8 @@ docs/
 ├── index.md                                ← [P1] landing page and map of the site
 ├── index.bn.md                             ← [P4] Bengali landing page (+)
 ├── lychee.toml                             ← [P0] link-check settings (+)
-├── book.toml                               ← (cond) generator configuration
-├── SUMMARY.md                              ← (cond) table of contents for the generator
+├── book.toml                               ← [P0] mdBook configuration (ADR 0003)
+├── SUMMARY.md                              ← [P0] mdBook table of contents
 ├── AGENTS.md                               ← [P0] under 60 lines; points to the workspace AGENTS.md
 ├── CODEOWNERS                              ← [P0] docs-content; security on security pages
 ├── .editorconfig  .gitignore               ← [P0]
@@ -636,8 +637,8 @@ link, so there is one place to fix.
 
 ### 14.1 Generator
 
-The documentation generator is decision **D-06**. Constraints already fixed by the
-organization:
+Decision **D-06** selects mdBook 0.5.4 (ADR 0003). Constraints fixed by the
+organization remain:
 
 - no Node and no Java tools in any repository, in CI, or in documented steps;
 - cargo is the only package manager; a generator installed from crates.io is
@@ -645,9 +646,9 @@ organization:
   recorded in `builder` (task T-01);
 - the output is static files that GitHub Pages can serve at `/docs/`.
 
-Until D-06 is merged, the pages are plain Markdown and are readable on GitHub as
-they are. Docusaurus and other Node-based generators are excluded. If the
-decision selects `mdBook` (a Rust tool), `book.toml` and `SUMMARY.md` are added.
+The source remains plain Markdown and is readable on GitHub as it is. mdBook is
+installed with Cargo in CI; Docusaurus and other Node-based generators remain
+excluded.
 
 ### 14.2 What the build must guarantee
 
@@ -659,10 +660,13 @@ decision selects `mdBook` (a Rust tool), `book.toml` and `SUMMARY.md` are added.
 
 ### 14.3 Publishing
 
-`pages.yml` builds on every push to `main` and deploys with GitHub's Pages
-deployment action, through the reusable workflow
-`zarishhealth/.github/.github/workflows/reusable-docs-pages.yml@v1`. Pull requests
-build but do not deploy. The workflow file does not itself prove that Pages is enabled or that a deployment succeeded. Confirm repository settings, workflow history, and content approval before relying on publication; this repository does not change organization or GitHub settings.
+`pages.yml` builds on every push to `main` with mdBook and deploys with GitHub's
+official Pages deployment actions. Pull requests build but do not deploy. Problem
+pages also receive directory-index aliases so their trailing-slash URLs remain
+usable. The workflow file does not itself prove that Pages is enabled or that a
+deployment succeeded. Confirm repository settings, workflow history, and content
+approval before relying on publication; this repository does not change
+organization or GitHub settings.
 
 ---
 
@@ -860,31 +864,30 @@ The [current-state page](architecture/current-state.md) records the 2026-12-08 i
 
 ### 23.2 Checklist
 
-- [ ] ADR 0001 merged (R-04 / DOC-02)
-- [ ] Decision ADRs D-01 to D-12 merged (DOC-02)
-- [ ] `architecture/blueprint.md` and `catalogue.md` in place (M-02)
+- [x] ADR 0001 merged (R-04 / DOC-02)
+- [ ] Decision ADRs D-01 to D-12 merged (DOC-02); D-06 is recorded in ADR 0003 and the remaining decisions are pending
+- [x] `architecture/blueprint.md` and `catalogue.md` in place (M-02)
 - [ ] Blueprint v2.1.0 merged (DOC-04, after D-09)
 - [ ] Naming lint reports 0 errors (B-05)
-- [ ] `https://zarishhealth.github.io/docs/problems/validation-failed` resolves (R-04)
-- [ ] Reference pages (DOC-01)
-- [ ] Draft guides (DOC-03), completed in Phase 4
-- [ ] Security model (SEC-01) and data-protection summary (SEC-04)
+- [ ] `https://zarishhealth.github.io/docs/problems/validation-failed` resolves (R-04); verify after the first successful Pages deployment
+- [x] Reference pages delivered for the current Phase 0/1 scope; generated Phase 2 pages remain open
+- [x] Draft guides delivered for the current Phase 0/1 scope; later operational guides remain Phase 4–6 work
+- [ ] Security model (SEC-01) and data-protection summary (SEC-04), scheduled for Phase 6
 
 ### 23.3 Open points
 
-1. **Generator (D-06).** Undecided. Must not need Node or Java.
-2. **Markdown linter.** Needs a single-binary tool without Node; pick one by ADR
+1. **Markdown linter.** Needs a single-binary tool without Node; pick one by ADR
    and name it here.
-3. **Pages permalinks.** Confirm on the first deployment that problem URLs resolve
+2. **Pages permalinks.** Confirm on the first deployment that problem URLs resolve
    without an extension and without a trailing slash; record the result in the
    ADR for D-06.
-4. **Permanent identifier host (D-09).** Until decided, nothing in this repository
+3. **Permanent identifier host (D-09).** Until decided, nothing in this repository
    uses `zarish.org` for identifiers.
-5. **Catalogue amendment.** `CATALOGUE.md` section 3.3 should be updated to list
+4. **Catalogue amendment.** `CATALOGUE.md` section 3.3 should be updated to list
    the entries marked `(+)` in section 3 above.
-6. **Legacy drafts.** Check for sample personal data and secrets before the
+5. **Legacy drafts.** Check for sample personal data and secrets before the
    first commit of `architecture/legacy/` (section 17, item 5).
-7. **Mailbox.** `SECURITY.md` and `security.txt` use GitHub private vulnerability
+6. **Mailbox.** `SECURITY.md` and `security.txt` use GitHub private vulnerability
    reporting; add a mailbox only if the maintainers confirm one exists.
 
 ---
