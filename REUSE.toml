@@ -14,3 +14,23 @@ SPDX-License-Identifier = "Apache-2.0"
 path = "**/*.toml"
 SPDX-FileCopyrightText = "ZarishHealth contributors"
 SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ".editorconfig"
+SPDX-FileCopyrightText = "ZarishHealth contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ".gitignore"
+SPDX-FileCopyrightText = "ZarishHealth contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "CODEOWNERS"
+SPDX-FileCopyrightText = "ZarishHealth contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ".github/ISSUE_TEMPLATE/improve-existing-docs.yaml"
+SPDX-FileCopyrightText = "ZarishHealth contributors"
+SPDX-License-Identifier = "Apache-2.0"
